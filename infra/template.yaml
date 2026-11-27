@@ -1,0 +1,180 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Stylin MCP server - a public, read-only MCP endpoint (Lambda behind an HTTP API)
+  serving shoppable outfit ideas from the public look catalog.
+
+# Holds no secrets and reads nothing private: the only data source is a public
+# JSON file. Throttling on the stage is the cost guard.
+#
+# Build and upload the code first (prints the S3 key):
+#   scripts/build_lambda.sh <artifact-bucket>
+# Preview (creates a change set, changes nothing):
+#   aws cloudformation deploy --stack-name stylin-mcp --region eu-north-1 \
+#     --template-file infra/template.yaml --capabilities CAPABILITY_IAM \
+#     --parameter-overrides CodeBucket=<bucket> CodeKey=<key> \
+#     --tags app=stylin-mcp --no-execute-changeset
+# Apply: the same command without --no-execute-changeset.
+# Custom domain: add DomainName=mcp.stylinai.com CertificateArn=<ACM cert in
+# eu-north-1>, then point a CNAME at the DomainTarget output.
+# Roll back: delete the stack.
+
+Parameters:
+  CodeBucket:
+    Type: String
+    Description: S3 bucket holding the Lambda zip.
+  CodeKey:
+    Type: String
+    Description: S3 key of the Lambda zip (scripts/build_lambda.sh prints it).
+  CatalogUrl:
+    Type: String
+    Default: https://stylinai.com/data/weekly-drop.json
+    Description: Public catalog JSON. Switch to the look-catalog export once it exists.
+  DomainName:
+    Type: String
+    Default: ""
+    Description: Optional custom domain, e.g. mcp.stylinai.com.
+  CertificateArn:
+    Type: String
+    Default: ""
+    Description: ACM certificate for DomainName, in this region. Required with DomainName.
+  BurstLimit:
+    Type: Number
+    Default: 20
+  RateLimit:
+    Type: Number
+    Default: 10
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, ""]]
+
+Resources:
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: write-own-logs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt LogGroup.Arn
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/stylin-mcp
+      RetentionInDays: 90
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: stylin-mcp
+      Description: Stylin MCP server - read-only outfit tools
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: stylin_mcp.lambda_handler.handler
+      MemorySize: 512
+      Timeout: 15
+      Role: !GetAtt FunctionRole.Arn
+      LoggingConfig:
+        LogGroup: !Ref LogGroup
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          CATALOG_URL: !Ref CatalogUrl
+      Tags:
+        - { Key: app, Value: stylin-mcp }
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: stylin-mcp
+      ProtocolType: HTTP
+      Description: Public MCP endpoint, one path per directory (/chatgpt, /claude, ...)
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 15000
+
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: $default
+      Target: !Sub integrations/${Integration}
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: !Ref BurstLimit
+        ThrottlingRateLimit: !Ref RateLimit
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Function
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*
+
+  Domain:
+    Type: AWS::ApiGatewayV2::DomainName
+    Condition: HasDomain
+    Properties:
+      DomainName: !Ref DomainName
+      DomainNameConfigurations:
+        - CertificateArn: !Ref CertificateArn
+          EndpointType: REGIONAL
+          SecurityPolicy: TLS_1_2
+
+  DomainMapping:
+    Type: AWS::ApiGatewayV2::ApiMapping
+    Condition: HasDomain
+    DependsOn: Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      DomainName: !Ref Domain
+      Stage: $default
+
+  ErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: stylin-mcp-errors
+      AlarmDescription: Stylin MCP Lambda is erroring - connector users see failures
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - { Name: FunctionName, Value: !Ref Function }
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  ApiUrl:
+    Description: Default endpoint; append /chatgpt, /claude, ... for each directory.
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+  DomainTarget:
+    Condition: HasDomain
+    Description: CNAME target for the custom domain.
+    Value: !GetAtt Domain.RegionalDomainName

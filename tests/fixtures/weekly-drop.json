@@ -1,0 +1,492 @@
+{
+ "week": "2026-W47",
+ "title": "fresh weekly drop",
+ "published_at": "2026-11-22T17:02:03+00:00",
+ "outfits": [
+  {
+   "id": "look_2397",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/24_1.jpg",
+   "alt": "The Softer Edge",
+   "caption": "A chocolate leather midi gives the chunky gray knit a backbone—cozy, with no loss of composure.",
+   "item_count": 5,
+   "items": [
+    {
+     "brand": "Yours",
+     "name": "grey yours women's brushed check knitted jumper in grey",
+     "price": 34.99,
+     "image": "https://mediahub.debenhams.com/m5063853771539_grey_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45827273391&a=2651384&m=22735"
+    },
+    {
+     "brand": "Zara",
+     "name": "LEATHER BOOTS WITH SQUARE TOE",
+     "price": 129.0,
+     "image": "https://static.zara.net/assets/public/544f/4e20/2df942d2b810/110c1433719c/11005810700-e1/11005810700-e1.jpg?ts=1786629808453&w=850",
+     "url": "https://www.zara.com/uk/en/leather-boots-with-square-toe-p11005810.html?v1=590923741"
+    },
+    {
+     "brand": "Zara",
+     "name": "LEATHER FLAP BAG",
+     "price": 109.0,
+     "image": "https://static.zara.net/assets/public/d213/83f7/0aa740eebc63/2a4f9b765fc5/16446810700-f1/16446810700-f1.jpg?ts=1790245293471&w=850",
+     "url": "https://www.zara.com/uk/en/leather-flap-bag-p16446810.html?v1=558566687"
+    },
+    {
+     "brand": "Primark",
+     "name": "Velvet Lace Asymmetric Midi Skirt",
+     "price": 12.0,
+     "image": "https://cdn.media.amplience.net/i/primark/991192509415_05",
+     "url": "https://www.primark.com/en-gb/p/velvet-lace-asymmetric-midi-skirt-dark-green-991192509415"
+    }
+   ],
+   "vibe": "The Softer Edge"
+  },
+  {
+   "id": "look_2421",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W47/8_1.jpg",
+   "alt": "Softness With Backbone",
+   "caption": "Patterned knit peeks from a tailored navy coat—just enough softness to undo the formality.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "Uniqlo",
+     "name": "Straight Jeans",
+     "price": 39.9,
+     "image": "https://image.uniqlo.com/UQ/ST3/gb/imagesgoods/482279/item/gbgoods_69_482279_3x4.jpg",
+     "url": "https://www.uniqlo.com/uk/en/products/E482279-000?colorDisplayCode=69"
+    },
+    {
+     "brand": "H&M",
+     "name": "Shoulder bag",
+     "price": 44.99,
+     "image": "https://image.hm.com/assets/hm/1d/66/1d66bfa417f4a15604438bc132913adabf543638.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1350007001.html"
+    },
+    {
+     "brand": "M&Co",
+     "name": "light blue m&co women's button through cardigan in light blue",
+     "price": 34.0,
+     "image": "https://mediahub.debenhams.com/m5063853641139_light%20blue_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45347903869&a=2651384&m=22735"
+    },
+    {
+     "brand": "& Other Stories",
+     "name": "Voluminous Belted Wool Coat",
+     "price": 229.0,
+     "image": "https://media.stories.com/assets/005/2b/af/2baf35c8655a80567db9cfc29a6007a22d6552fa.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1083959002.html"
+    },
+    {
+     "brand": "Clarks",
+     "name": "black clarks women's griffin milly 2 black leather loafers, slip ons",
+     "price": 45.0,
+     "image": "https://mediahub.debenhams.com/m5063090929182_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45092246388&a=2651384&m=22735"
+    },
+    {
+     "brand": "T.H.Baker",
+     "name": "gold t.h.baker women's gold tone 30mm hoop earrings h246*",
+     "price": 39.32,
+     "image": "https://mediahub.debenhams.com/m5055938255676_gold_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=45549511109&a=2651384&m=22735"
+    }
+   ],
+   "vibe": "Softness With Backbone"
+  },
+  {
+   "id": "look_2384",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/11_1.jpg",
+   "alt": "Volume in Black",
+   "caption": "A long coat and fluid trousers let all-black take up space — the drama is in the drape.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "Clarks",
+     "name": "black clarks women's krystine may black leather slip ons",
+     "price": 65.0,
+     "image": "https://mediahub.debenhams.com/m5063090470981_black_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=44692695671&a=2651384&m=22735"
+    },
+    {
+     "brand": "Mango",
+     "name": "Velvet top with buttons",
+     "price": 22.99,
+     "image": "https://media.mango.com/is/image/punto/37097794-99-900",
+     "url": "https://shop.mango.com/gb/en/p/women/tops/party/velvet-top-with-buttons/37097794/99/00"
+    },
+    {
+     "brand": "Otis Jaxon London",
+     "name": "gold otis jaxon london women's oval geometric small hoop earrings in gold",
+     "price": 57.25,
+     "image": "https://mediahub.debenhams.com/m5061090913774_gold_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=44927129193&a=2651384&m=22735"
+    },
+    {
+     "brand": "& Other Stories",
+     "name": "Wool-Blend Tailored Trousers",
+     "price": 119.0,
+     "image": "https://media.stories.com/assets/005/ee/3b/ee3b9ac02c7c939abcf91bf423c0a5d9e910d474.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1319026008.html"
+    },
+    {
+     "brand": "ARKET",
+     "name": "Small gathered leather bag",
+     "price": 95.0,
+     "image": "https://media.arket.com/assets/006/53/2a/532aee0696bd9218f00a3eadc93f80641db9f1f9.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1351624001.html"
+    },
+    {
+     "brand": "COS",
+     "name": "TAILORED WOOL-TWILL LONG COAT",
+     "price": 249.0,
+     "image": "https://media.cos.com/assets/001/44/89/4489f5a7735dd1e7b563ad19389718536e2043b3.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1361440001.html"
+    }
+   ],
+   "vibe": "Volume in Black"
+  },
+  {
+   "id": "look_2412",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/39_1.jpg",
+   "alt": "A Softer Authority",
+   "caption": "Burgundy suiting loosens up with an ivory knit—less starch, just as much presence.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "Mango",
+     "name": "Straight trousers with jewel buttons",
+     "price": 12.99,
+     "image": "https://media.mango.com/is/image/punto/27074094-77-900",
+     "url": "https://shop.mango.com/gb/en/p/women/trousers/plus-sizes/straight-trousers-with-jewel-buttons/27074094/77/00"
+    },
+    {
+     "brand": "Mango",
+     "name": "Velvet suit jacket",
+     "price": 89.99,
+     "image": "https://media.mango.com/is/image/punto/37099114-76-900",
+     "url": "https://shop.mango.com/gb/en/p/women/blazers/party/velvet-suit-jacket/37099114/76/00"
+    },
+    {
+     "brand": "Dune London",
+     "name": "black dune london women's 'galaktik' leather loafers in black",
+     "price": 65.0,
+     "image": "https://mediahub.debenhams.com/m5063830156724_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45393100638&a=2651384&m=22735"
+    },
+    {
+     "brand": "H&M",
+     "name": "Shoulder bag",
+     "price": 44.99,
+     "image": "https://image.hm.com/assets/hm/1d/66/1d66bfa417f4a15604438bc132913adabf543638.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1350007001.html"
+    },
+    {
+     "brand": "Bershka",
+     "name": "Floral print split top",
+     "price": 17.99,
+     "image": "https://static.bershka.net/assets/public/bdf7/598b/c2a949f891c2/07443a3ebe9e/03325360300-b/03325360300-b.jpg?ts=1783427727665",
+     "url": "https://www.bershka.com/gb/floral-print-split-top-c0p229465993.html?colorId=300"
+    },
+    {
+     "brand": "T.H.Baker",
+     "name": "gold t.h.baker women's gold tone 30mm hoop earrings h246*",
+     "price": 39.32,
+     "image": "https://mediahub.debenhams.com/m5055938255676_gold_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=45549511109&a=2651384&m=22735"
+    }
+   ],
+   "vibe": "A Softer Authority"
+  },
+  {
+   "id": "look_2418",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W47/5_1.jpg",
+   "alt": "Quietly in Charge",
+   "caption": "Powder-blue knit takes the edge off charcoal tailoring—wide legs keep the mood unhurried.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "Dune London",
+     "name": "black dune london women's 'pyro' leather ankle boots in black",
+     "price": 159.0,
+     "image": "https://mediahub.debenhams.com/m5063830111129_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45953251142&a=2651384&m=22735"
+    },
+    {
+     "brand": "Primark",
+     "name": "Snaffle Detail Wide Leg Trousers",
+     "price": 14.0,
+     "image": "https://cdn.media.amplience.net/i/primark/991179763804_05",
+     "url": "https://www.primark.com/en-gb/p/snaffle-detail-wide-leg-trousers-black-991179763804"
+    },
+    {
+     "brand": "Zara",
+     "name": "SUEDE TOTE BAG",
+     "price": 49.99,
+     "image": "https://static.zara.net/assets/public/ae48/6f76/117449618bb5/1f0d51768ebb/16074810800-f1/16074810800-f1.jpg?ts=1788506309801&w=850",
+     "url": "https://www.zara.com/uk/en/suede-tote-bag-p16074810.html?v1=545437184"
+    },
+    {
+     "brand": "lisa angel",
+     "name": "silver lisa angel women's silver hammered smal hoop earrings",
+     "price": 22.0,
+     "image": "https://mediahub.debenhams.com/m5057616021696_silver_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=44353490662&a=2651384&m=22735"
+    },
+    {
+     "brand": "Little Mistress",
+     "name": "light blue little mistress women's blue stripe tie-knot top with v-neck",
+     "price": 19.0,
+     "image": "https://mediahub.debenhams.com/m5055859411069_multi_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45106098552&a=2651384&m=22735"
+    },
+    {
+     "brand": "Mango",
+     "name": "Manteco checked wool coat",
+     "price": 149.99,
+     "image": "https://media.mango.com/is/image/punto/37098639-96-900",
+     "url": "https://shop.mango.com/gb/en/p/women/coats/coats/manteco-checked-wool-coat/37098639/96/00"
+    }
+   ],
+   "vibe": "Quietly in Charge"
+  },
+  {
+   "id": "look_2409",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/36_1.jpg",
+   "alt": "Heritage At Ease",
+   "caption": "Cream cords soften the navy peacoat’s military edge—country polish with room to roam.",
+   "item_count": 5,
+   "items": [
+    {
+     "brand": "Dune London",
+     "name": "brown dune london women's 'pressures' leather ankle boots in brown",
+     "price": 110.0,
+     "image": "https://mediahub.debenhams.com/m5063830163722_brown_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45462158761&a=2651384&m=22735"
+    },
+    {
+     "brand": "COS",
+     "name": "CHUNKY RIBBED WOOL SCARF",
+     "price": 75.0,
+     "image": "https://media.cos.com/assets/001/2f/36/2f3657287274cfd7db4efbcbe77b45034844b8b4.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1362062006.html"
+    },
+    {
+     "brand": "Mango",
+     "name": "Contrast leather crossbody bag",
+     "price": 59.99,
+     "image": "https://media.mango.com/is/image/punto/37035857-32-054",
+     "url": "https://shop.mango.com/gb/en/p/women/bags/crossbody/contrast-leather-crossbody-bag/37035857/32/00"
+    },
+    {
+     "brand": "Phase Eight",
+     "name": "navy blue phase eight women's nicci belted coat in dark navy",
+     "price": 149.0,
+     "image": "https://mediahub.debenhams.com/m5057122995207_dark%20navy_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=43952656180&a=2651384&m=22735"
+    },
+    {
+     "brand": "COS",
+     "name": "CORDUROY WIDE-LEG TROUSERS",
+     "price": 75.0,
+     "image": "https://media.cos.com/assets/001/ad/3d/ad3d951a9184e062d41a17059f3bba549e09f968.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1304223003.html"
+    }
+   ],
+   "vibe": "Heritage At Ease"
+  },
+  {
+   "id": "look_2380",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/7_1.jpg",
+   "alt": "Polish With Claws",
+   "caption": "A sharp black jacket keeps leopard trousers on their best behavior—almost.",
+   "item_count": 5,
+   "items": [
+    {
+     "brand": "H&M",
+     "name": "Wide tailored trousers",
+     "price": 32.99,
+     "image": "https://image.hm.com/assets/hm/20/2e/202e7d75a7a0e27cd3976b10a3ae3b582647c4c1.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1318831008.html"
+    },
+    {
+     "brand": "Mango",
+     "name": "Jacket with stand collar and buttons",
+     "price": 99.99,
+     "image": "https://media.mango.com/is/image/punto/37047943-99-900",
+     "url": "https://shop.mango.com/gb/en/p/women/jackets/plus-sizes/jacket-with-stand-collar-and-buttons/37047943/99/00"
+    },
+    {
+     "brand": "Clarks",
+     "name": "black clarks women's griffin milly 2 black leather loafers, slip ons",
+     "price": 45.0,
+     "image": "https://mediahub.debenhams.com/m5063090929182_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45092246388&a=2651384&m=22735"
+    },
+    {
+     "brand": "H&M",
+     "name": "Textured tie-detail shirt",
+     "price": 17.99,
+     "image": "https://image.hm.com/assets/hm/76/d6/76d69f1a0c85a9b79bf742250c9494d5ff20779a.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1338474001.html"
+    },
+    {
+     "brand": "Mango",
+     "name": "Crocodile-effect handbag",
+     "price": 39.99,
+     "image": "https://media.mango.com/is/image/punto/37047795-99-053",
+     "url": "https://shop.mango.com/gb/en/p/women/bags/crossbody/crocodile-effect-handbag/37047795/99/00"
+    }
+   ],
+   "vibe": "Polish With Claws"
+  },
+  {
+   "id": "look_2375",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/2_1.jpg",
+   "alt": "Lustre Without the Noise",
+   "caption": "A boxy black jacket tempers the burgundy satin skirt—less evening drama, more everyday intrigue.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "Finery London",
+     "name": "black finery london women's fleur short sleeve button through top in black",
+     "price": 35.0,
+     "image": "https://mediahub.debenhams.com/m5059814609690_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=44453426855&a=2651384&m=22735"
+    },
+    {
+     "brand": "Jon Richard",
+     "name": "gold jon richard women's two tone double row hoop earrings",
+     "price": 15.0,
+     "image": "https://mediahub.debenhams.com/m5051024887561_multi_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=43948611714&a=2651384&m=22735"
+    },
+    {
+     "brand": "Mango",
+     "name": "Straight skirt with crocodile effect",
+     "price": 49.99,
+     "image": "https://media.mango.com/is/image/punto/37077794-76-900",
+     "url": "https://shop.mango.com/gb/en/p/women/skirts/long/straight-skirt-with-crocodile-effect/37077794/76/00"
+    },
+    {
+     "brand": "H&M",
+     "name": "Shoulder bag",
+     "price": 44.99,
+     "image": "https://image.hm.com/assets/hm/1d/66/1d66bfa417f4a15604438bc132913adabf543638.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1350007001.html"
+    },
+    {
+     "brand": "Carvela",
+     "name": "black carvela women's 'ambra' patent flats in black",
+     "price": 79.0,
+     "image": "https://mediahub.debenhams.com/m5020414628244_black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=45602618809&a=2651384&m=22735"
+    },
+    {
+     "brand": "Mango",
+     "name": "Denim jacket with faux fur collar",
+     "price": 79.99,
+     "image": "https://media.mango.com/is/image/punto/37089134-TS-900",
+     "url": "https://shop.mango.com/gb/en/p/women/blazers/fitted/denim-jacket-with-faux-fur-collar/37089134/TS/00"
+    }
+   ],
+   "vibe": "Lustre Without the Noise"
+  },
+  {
+   "id": "look_2393",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/20_1.jpg",
+   "alt": "Tailoring With Swing",
+   "caption": "A cropped jacket and full midi redraw the skirt suit—an open blue collar keeps it from feeling too proper.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "H&M",
+     "name": "Collared jacket",
+     "price": 37.99,
+     "image": "https://image.hm.com/assets/hm/fe/8e/fe8e3496324c8b9dcaa7f69076d7d913c315f7b2.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1289747003.html"
+    },
+    {
+     "brand": "Mango",
+     "name": "Flared midi-skirt",
+     "price": 69.99,
+     "image": "https://media.mango.com/is/image/punto/37068640-99-900",
+     "url": "https://shop.mango.com/gb/en/p/women/skirts/midi/flared-midi-skirt/37068640/99/00"
+    },
+    {
+     "brand": "H&M",
+     "name": "Shoulder bag",
+     "price": 44.99,
+     "image": "https://image.hm.com/assets/hm/1d/66/1d66bfa417f4a15604438bc132913adabf543638.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1350007001.html"
+    },
+    {
+     "brand": "Dune London",
+     "name": "black dune london women's 'ginelli' leather loafers in black",
+     "price": 99.0,
+     "image": "https://mediahub.debenhams.com/m5050808180003_black_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=37121729811&a=2651384&m=22735"
+    },
+    {
+     "brand": "Evans",
+     "name": "light blue evans women's broderie short sleeve shirt in light blue",
+     "price": 15.0,
+     "image": "https://mediahub.debenhams.com/m5063853111915_light%20blue_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=44017392499&a=2651384&m=22735"
+    },
+    {
+     "brand": "lisa angel",
+     "name": "silver lisa angel women's beaded hearts bracelet in silver",
+     "price": 22.0,
+     "image": "https://mediahub.debenhams.com/m5057616027735_silver_xl.jpeg",
+     "url": "https://www.awin1.com/pclick.php?p=43076526971&a=2651384&m=22735"
+    }
+   ],
+   "vibe": "Tailoring With Swing"
+  },
+  {
+   "id": "look_2387",
+   "image": "https://fashionai-mvp.s3.eu-north-1.amazonaws.com/looks/female/compressed/2026W46/14_1.jpg",
+   "alt": "Quiet Command",
+   "caption": "The long black coat does the framing; an ivory shirt brings the light—tailoring with a softer side.",
+   "item_count": 6,
+   "items": [
+    {
+     "brand": "H&M",
+     "name": "Fitted shirt",
+     "price": 19.99,
+     "image": "https://image.hm.com/assets/hm/33/2d/332d55883d8e373d2c2c76b75b0faf9bb5874d67.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1322471002.html"
+    },
+    {
+     "brand": "H&M",
+     "name": "Shoulder bag",
+     "price": 44.99,
+     "image": "https://image.hm.com/assets/hm/1d/66/1d66bfa417f4a15604438bc132913adabf543638.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1350007001.html"
+    },
+    {
+     "brand": "Novo",
+     "name": "black novo women's kiss point toe stiletto stretch ankle boot in jet black",
+     "price": 22.0,
+     "image": "https://mediahub.debenhams.com/m5056855009779_jet%20black_xl.jpeg?fmt=jpeg&qlt=72&w=1000",
+     "url": "https://www.awin1.com/pclick.php?p=43017809983&a=2651384&m=22735"
+    },
+    {
+     "brand": "Bershka",
+     "name": "Soft-touch long coat",
+     "price": 25.19,
+     "image": "https://static.bershka.net/assets/public/7315/8961/97124a3388fa/c73e55d46c06/01688741800-b/01688741800-b.jpg?ts=1751527365020",
+     "url": "https://www.bershka.com/gb/softtouch-long-coat-c0p229722978.html?colorId=800"
+    },
+    {
+     "brand": "H&M",
+     "name": "Tailored linen-blend trousers",
+     "price": 27.99,
+     "image": "https://image.hm.com/assets/hm/89/7b/897b0ea2a1767aa6fc2f2f50be056131b39fb942.jpg",
+     "url": "https://www2.hm.com/en_gb/productpage.1283570001.html"
+    }
+   ],
+   "vibe": "Quiet Command"
+  }
+ ]
+}

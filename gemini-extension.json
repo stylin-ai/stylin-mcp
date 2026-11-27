@@ -1,0 +1,11 @@
+{
+  "name": "stylin",
+  "version": "0.1.0",
+  "description": "Shoppable outfit ideas from Stylin, the AI stylist app: complete looks for any occasion, season or budget, with shop links.",
+  "mcpServers": {
+    "stylin": {
+      "httpUrl": "https://mcp.stylinai.com/gemini",
+      "timeout": 15000
+    }
+  }
+}

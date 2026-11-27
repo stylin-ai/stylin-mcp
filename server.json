@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.stylin-ai/stylin-mcp",
+  "title": "Stylin",
+  "description": "Shoppable outfit ideas from Stylin, the AI stylist app: complete looks with shop links.",
+  "repository": {
+    "url": "https://github.com/stylin-ai/stylin-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://stylinai.com",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.stylinai.com/registry"
+    }
+  ]
+}
