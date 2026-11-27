@@ -15,6 +15,10 @@ from mangum import Mangum
 from stylin_mcp.server import build_app
 
 logging.getLogger().setLevel(logging.INFO)
+# The SDK logs a line or two per request at INFO ("Terminating session: None");
+# at ~1 KB a request that is half the log bill and none of the signal.
+for noisy in ("mcp", "httpx", "httpx2", "mangum"):
+    logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
 def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:

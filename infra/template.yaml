@@ -14,8 +14,9 @@ Description: >-
 #     --parameter-overrides CodeBucket=<bucket> CodeKey=<key> \
 #     --tags app=stylin-mcp --no-execute-changeset
 # Apply: the same command without --no-execute-changeset.
-# Custom domain: add DomainName=mcp.stylinai.com CertificateArn=<ACM cert in
-# eu-north-1>, then point a CNAME at the DomainTarget output.
+# Custom domain: add DomainName=mcp.stylinai.com HostedZoneId=<stylinai.com zone>.
+# The stack then issues the ACM certificate (DNS-validated in that zone) and
+# writes the alias record itself; the first deploy waits for validation.
 # Roll back: delete the stack.
 
 Parameters:
@@ -33,10 +34,10 @@ Parameters:
     Type: String
     Default: ""
     Description: Optional custom domain, e.g. mcp.stylinai.com.
-  CertificateArn:
+  HostedZoneId:
     Type: String
     Default: ""
-    Description: ACM certificate for DomainName, in this region. Required with DomainName.
+    Description: Route 53 zone that DomainName lives in. Required with DomainName.
   BurstLimit:
     Type: Number
     Default: 20
@@ -135,13 +136,25 @@ Resources:
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*
 
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: HasDomain
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+      Tags:
+        - { Key: app, Value: stylin-mcp }
+
   Domain:
     Type: AWS::ApiGatewayV2::DomainName
     Condition: HasDomain
     Properties:
       DomainName: !Ref DomainName
       DomainNameConfigurations:
-        - CertificateArn: !Ref CertificateArn
+        - CertificateArn: !Ref Certificate
           EndpointType: REGIONAL
           SecurityPolicy: TLS_1_2
 
@@ -153,6 +166,17 @@ Resources:
       ApiId: !Ref HttpApi
       DomainName: !Ref Domain
       Stage: $default
+
+  DomainRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: HasDomain
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Domain.RegionalDomainName
+        HostedZoneId: !GetAtt Domain.RegionalHostedZoneId
 
   ErrorsAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -174,7 +198,7 @@ Outputs:
   ApiUrl:
     Description: Default endpoint; append /chatgpt, /claude, ... for each directory.
     Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}
-  DomainTarget:
+  DomainUrl:
     Condition: HasDomain
-    Description: CNAME target for the custom domain.
-    Value: !GetAtt Domain.RegionalDomainName
+    Description: Public endpoint; append /chatgpt, /claude, ... for each directory.
+    Value: !Sub https://${DomainName}

@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Stylin MCP server - private bucket for the Lambda deployment zips.
+
+# Deploy once, before the main stack:
+#   aws cloudformation deploy --stack-name stylin-mcp-artifacts --region eu-north-1 \
+#     --template-file infra/artifacts.yaml --tags app=stylin-mcp
+# The bucket name is the ArtifactBucket output; pass it to scripts/build_lambda.sh.
+
+Resources:
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub stylin-mcp-artifacts-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-builds
+            Status: Enabled
+            Prefix: stylin-mcp/
+            ExpirationInDays: 180
+      Tags:
+        - { Key: app, Value: stylin-mcp }
+
+  ArtifactBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ArtifactBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt ArtifactBucket.Arn
+              - !Sub ${ArtifactBucket.Arn}/*
+            Condition:
+              Bool: { aws:SecureTransport: "false" }
+
+Outputs:
+  ArtifactBucket:
+    Value: !Ref ArtifactBucket
