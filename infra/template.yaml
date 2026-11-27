@@ -30,6 +30,10 @@ Parameters:
     Type: String
     Default: https://stylinai.com/data/weekly-drop.json
     Description: Public catalog JSON. Switch to the look-catalog export once it exists.
+  OpenAiAppsChallenge:
+    Type: String
+    Default: ""
+    Description: Domain-verification token from the OpenAI plugin dashboard, served at /.well-known/openai-apps-challenge.
   DomainName:
     Type: String
     Default: ""
@@ -92,6 +96,7 @@ Resources:
       Environment:
         Variables:
           CATALOG_URL: !Ref CatalogUrl
+          OPENAI_APPS_CHALLENGE: !Ref OpenAiAppsChallenge
       Tags:
         - { Key: app, Value: stylin-mcp }
 

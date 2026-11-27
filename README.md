@@ -1,6 +1,6 @@
 # Stylin MCP server
 
-Shoppable outfit ideas from [Stylin](https://stylinai.com), the AI stylist app,
+Shoppable outfit ideas from the [Stylin](https://stylinai.com) app,
 for ChatGPT, Claude, Grok, Perplexity, Le Chat, Gemini CLI and any other MCP
 client.
 

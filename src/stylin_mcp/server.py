@@ -17,7 +17,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from stylin_mcp import links
@@ -33,15 +33,14 @@ SOURCE_HEADER = "x-stylin-source"
 MAX_LIMIT = 8
 
 INSTRUCTIONS = """\
-Stylin is a personal AI stylist app. These tools return complete, shoppable
-outfits put together by Stylin: a photo of the full look, a short note on why it
-works, and every piece with its brand, price and shop link.
+Stylin is an outfit app. These tools return complete, shoppable womenswear
+outfits from Stylin's current set (UK retailers, prices in GBP): a photo of the whole look, a short note on why it works,
+and every piece with its brand, price and shop link.
 
-Use them when someone asks what to wear, wants outfit ideas for an occasion,
-season or vibe, or wants this week's picks. Show the look image and the shop
-links. Every outfit has a try_on_url: offer it when the person wants to see the
-look on themselves; it opens the Stylin app, where they can try outfits on a
-photo of themselves and style the clothes they already own.
+They fit requests for what to wear, outfit ideas for an occasion, season or
+mood, or this week's new looks. Each outfit has a stylin_app_url, which opens
+the Stylin app (or its App Store page), where looks can be tried on a photo of
+yourself.
 """
 
 _cache: CatalogCache | None = None
@@ -73,19 +72,19 @@ class OutfitOut(BaseModel):
     total_price: float | None = Field(description=f"Sum of the item prices, in {CURRENCY}.")
     currency: str = CURRENCY
     items: list[ItemOut]
-    try_on_url: str = Field(description="Opens the look in the Stylin app, to try it on yourself.")
+    stylin_app_url: str = Field(description="Opens the Stylin app, or its App Store page if it is not installed.")
 
 
 class OutfitsOut(BaseModel):
     outfits: list[OutfitOut]
     note: str
-    get_the_app_url: str
+    stylin_app_url: str = Field(description="Opens the Stylin app, or its App Store page if it is not installed.")
 
 
 class OutfitDetailOut(BaseModel):
     outfit: OutfitOut | None
     note: str
-    get_the_app_url: str
+    stylin_app_url: str = Field(description="Opens the Stylin app, or its App Store page if it is not installed.")
 
 
 def _outfit(look: Look, *, source: str | None, tool: str) -> OutfitOut:
@@ -99,7 +98,7 @@ def _outfit(look: Look, *, source: str | None, tool: str) -> OutfitOut:
             ItemOut(brand=i.brand, name=i.name, price=i.price, image_url=i.image, shop_url=i.url)
             for i in look.items
         ],
-        try_on_url=links.try_on_link(look.id, source=source, tool=tool),
+        stylin_app_url=links.try_on_link(look.id, source=source, tool=tool),
     )
 
 
@@ -128,7 +127,7 @@ def build_server() -> MCPServer:
     server = MCPServer(
         name="stylin",
         title="Stylin",
-        description="Shoppable outfit ideas from Stylin, the AI stylist app.",
+        description="Shoppable outfit ideas from Stylin.",
         instructions=INSTRUCTIONS,
         website_url="https://stylinai.com",
         version="0.1.0",
@@ -138,7 +137,7 @@ def build_server() -> MCPServer:
         name="find_outfits",
         title="Find outfit ideas",
         description=(
-            "Find complete, shoppable outfits for an occasion, vibe or season, optionally under a budget. "
+            "Find complete, shoppable womenswear outfits for an occasion, vibe or season, optionally under a budget. "
             "Pass short keywords (e.g. occasion='wedding guest', vibe='minimal', season='winter'). "
             f"Prices are in {CURRENCY}."
         ),
@@ -163,12 +162,12 @@ def build_server() -> MCPServer:
         else:
             note = "No outfit matched those words closely, so these are Stylin's current picks instead."
         _log_call("find_outfits", source, len(outfits), matched=result.matched, budget=max_budget is not None)
-        return OutfitsOut(outfits=outfits, note=note, get_the_app_url=links.get_app_link(source=source, tool="find_outfits"))
+        return OutfitsOut(outfits=outfits, note=note, stylin_app_url=links.get_app_link(source=source, tool="find_outfits"))
 
     @server.tool(
         name="get_weekly_drop",
         title="This week's outfits",
-        description="Stylin's weekly drop: this week's new outfits, each complete and shoppable.",
+        description="Stylin's weekly drop: this week's new womenswear outfits, each complete and shoppable.",
         annotations=READ_ONLY,
     )
     def get_weekly_drop(
@@ -182,7 +181,7 @@ def build_server() -> MCPServer:
         return OutfitsOut(
             outfits=outfits,
             note=f"Stylin's weekly drop, {cat.week}." if cat.week else "Stylin's weekly drop.",
-            get_the_app_url=links.get_app_link(source=source, tool="get_weekly_drop"),
+            stylin_app_url=links.get_app_link(source=source, tool="get_weekly_drop"),
         )
 
     @server.tool(
@@ -201,12 +200,18 @@ def build_server() -> MCPServer:
         return OutfitDetailOut(
             outfit=_outfit(look, source=source, tool="get_outfit") if look else None,
             note="" if look else "That outfit is no longer in Stylin's current set. Try find_outfits.",
-            get_the_app_url=links.get_app_link(source=source, tool="get_outfit"),
+            stylin_app_url=links.get_app_link(source=source, tool="get_outfit"),
         )
 
     @server.custom_route("/health", methods=["GET"], include_in_schema=False)
     async def health(_: Request) -> JSONResponse:
         return JSONResponse({"ok": True})
+
+    @server.custom_route("/.well-known/openai-apps-challenge", methods=["GET"], include_in_schema=False)
+    async def openai_domain_challenge(_: Request) -> Response:
+        # OpenAI's domain check: the token from the plugin dashboard, as bare text.
+        token = os.environ.get("OPENAI_APPS_CHALLENGE", "").strip()
+        return PlainTextResponse(token) if token else Response(status_code=404)
 
     return server
 

@@ -74,7 +74,7 @@ def test_handler_serves_repeated_invocations(offline_catalog: None) -> None:
         )
         assert resp["statusCode"] == 200, resp
         result = json.loads(resp["body"])["result"]
-        assert "pid=mcp_chatgpt" in result["structuredContent"]["outfits"][0]["try_on_url"]
+        assert "pid=mcp_chatgpt" in result["structuredContent"]["outfits"][0]["stylin_app_url"]
 
 
 def test_health(offline_catalog: None) -> None:
@@ -83,3 +83,14 @@ def test_health(offline_catalog: None) -> None:
     event["body"] = ""
     resp = handler(event, _Context())
     assert resp["statusCode"] == 200 and json.loads(resp["body"]) == {"ok": True}
+
+
+def test_openai_domain_challenge(offline_catalog: None, monkeypatch) -> None:
+    event = _event("/.well-known/openai-apps-challenge", {})
+    event["requestContext"]["http"]["method"] = "GET"
+    event["body"] = ""
+    assert handler(event, _Context())["statusCode"] == 404  # no token configured
+
+    monkeypatch.setenv("OPENAI_APPS_CHALLENGE", "abc123")
+    resp = handler(event, _Context())
+    assert resp["statusCode"] == 200 and resp["body"] == "abc123"

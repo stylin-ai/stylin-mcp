@@ -39,27 +39,27 @@ async def test_sdk_client_lists_and_calls_tools(live_server: str) -> None:
         outfit = data["outfits"][0]
         assert outfit["image_url"].startswith("https://")
         assert outfit["items"] and outfit["items"][0]["shop_url"].startswith("https://")
-        assert _pid(outfit["try_on_url"]) == "mcp_chatgpt"
-        assert _pid(data["get_the_app_url"]) == "mcp_chatgpt"
+        assert _pid(outfit["stylin_app_url"]) == "mcp_chatgpt"
+        assert _pid(data["stylin_app_url"]) == "mcp_chatgpt"
 
 
 @pytest.mark.anyio
 async def test_each_directory_path_is_attributed_separately(live_server: str) -> None:
     async with Client(f"{live_server}/claude") as client:
         drop = (await client.call_tool("get_weekly_drop", {"limit": 1})).structured_content
-    assert _pid(drop["outfits"][0]["try_on_url"]) == "mcp_claude"
+    assert _pid(drop["outfits"][0]["stylin_app_url"]) == "mcp_claude"
 
     async with Client(f"{live_server}/mcp") as client:
         one = (await client.call_tool("get_outfit", {"look_id": "2397"})).structured_content
     assert one["outfit"]["look_id"] == "look_2397"
-    assert _pid(one["outfit"]["try_on_url"]) == "mcp_direct"
+    assert _pid(one["outfit"]["stylin_app_url"]) == "mcp_direct"
 
 
 @pytest.mark.anyio
 async def test_a_client_cannot_claim_a_source_by_header(live_server: str) -> None:
     async with httpx.AsyncClient() as http:
         body = await _raw_session(http, f"{live_server}/mcp", headers={"x-stylin-source": "grok"})
-    assert _pid(body["outfits"][0]["try_on_url"]) == "mcp_direct"
+    assert _pid(body["outfits"][0]["stylin_app_url"]) == "mcp_direct"
 
 
 @pytest.mark.anyio
@@ -75,7 +75,7 @@ async def test_unknown_look_is_a_clean_answer_not_an_error(live_server: str) -> 
 async def test_handshake_era_client(live_server: str, protocol_version: str) -> None:
     async with httpx.AsyncClient() as http:
         body = await _raw_session(http, f"{live_server}/perplexity", protocol_version=protocol_version)
-    assert body["outfits"] and _pid(body["outfits"][0]["try_on_url"]) == "mcp_perplexity"
+    assert body["outfits"] and _pid(body["outfits"][0]["stylin_app_url"]) == "mcp_perplexity"
 
 
 async def _raw_session(

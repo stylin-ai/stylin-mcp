@@ -52,6 +52,10 @@ _RELATED = {
     "spring": ("trench", "light", "loafers", "dress"),
     "holiday": ("evening", "sequin", "velvet", "satin", "festive"),
     "christmas": ("velvet", "sequin", "festive", "red", "knit"),
+    "cosy": ("cozy", "knit", "wool", "chunky"),
+    "cozy": ("cosy", "knit", "wool", "chunky"),
+    "colour": ("color",),
+    "color": ("colour",),
 }
 
 
